@@ -364,6 +364,14 @@ const INFO = [
     "Doordeweeks is de kortere training, vanaf februari met wat vlotte stukken erin. In het weekend loop je langer.",
     "Mis je er een? Niet inhalen, gewoon verder met de volgende.",
   ]},
+  { icon: "🌡️", title: "Wat betekent RPE?", items: [
+    "RPE staat bij je trainingen en zegt hoe zwaar iets mag voelen, op een schaal van 1 tot 10. 1 is op de bank zitten, 10 is alles geven wat je hebt.",
+    "RPE 2-3, lopen en wandelen: heel makkelijk, je kunt gewoon kletsen.",
+    "RPE 3-4, rustig: je voelt dat je loopt, maar hele zinnen lukken nog.",
+    "RPE 6-7, stevig: het kost moeite, je kunt nog korte zinnen zeggen.",
+    "RPE 7-8, doeltempo en vlot: zwaar, er komen nog maar een paar woorden uit.",
+    "Je gevoel telt mee: bij wind, kou of een drukke dag loop je op RPE in plaats van op je horloge. Dan mag je tempo gewoon wat lager zijn.",
+  ]},
   { icon: "💼", title: "Werk is de grootste smoes", items: [
     "Je zei het zelf, dus we pakken hem meteen aan. 😉",
     "Kies elke zondag je doordeweekse moment en zet het in je agenda, net als een afspraak.",
@@ -931,12 +939,14 @@ function renderBadges(stats) {
 }
 
 function renderInfo() {
+  /* Open kaarten blijven open als de lijst opnieuw wordt getekend. */
+  const open = new Set([...document.querySelectorAll("#infoList details[open]")].map((d) => d.dataset.i));
+  const eerste = !document.querySelector("#infoList details");
   $("infoList").innerHTML = INFO.map((c, i) => `
-    <article class="info-card reveal" style="--i:${i}">
-      <span class="info-icon">${c.icon}</span>
-      <h4>${c.title}</h4>
+    <details class="info-card" data-i="${i}" ${(eerste && i === 0) || open.has(String(i)) ? "open" : ""}>
+      <summary><span class="info-icon">${c.icon}</span><span class="info-title">${c.title}</span></summary>
       <ul>${c.items.map((t) => `<li>${t}</li>`).join("")}</ul>
-    </article>`).join("");
+    </details>`).join("");
 }
 
 function addJumpButton() {

@@ -693,3 +693,13 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .hero { overflow: clip; }
 /* Ook "232,5 km" past op één regel. */
 .stat-tile .stat-val { font-size: 1.12rem; white-space: nowrap; }
+
+/* Coach-advies: inklapbare menuutjes */
+.info-card { padding: 0; }
+.info-card summary { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 14px; list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.info-card summary::-webkit-details-marker { display: none; }
+.info-card summary::after { content: "+"; margin-left: auto; color: var(--muted); font-size: 1.15rem; font-weight: 500; }
+.info-card[open] summary::after { content: "\2212"; color: var(--volt); }
+.info-card .info-icon { margin: 0; font-size: 1.15rem; line-height: 1; }
+.info-title { color: var(--pastel-pink); font-size: 0.95rem; font-weight: 700; }
+.info-card ul { margin: 0; padding: 0 14px 12px 34px; }
